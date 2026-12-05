@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop All – pandar Baccha</title>
+<meta name="description" content="খেলনা, পোশাক ও অ্যাক্সেসরিজ – সব একসাথে।">
+<link rel="icon" type="image/png" href="images/pandar fav.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhai+2:wght@400;500&family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+</head>
+<body>
+<div class="frame">
+
+  <nav>
+    <a class="logo" href="index.html#home"><img src="images/pandar baccha logo horizontal.png" alt="pandar Baccha logo"></a>
+    <ul class="links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="shop.html" aria-current="page" class="active">Shop All</a></li>
+      <li><a href="shop.html?cat=toys">Toys</a></li>
+      <li><a href="shop.html?cat=clothing">Clothing</a></li>
+      <li><a href="shop.html?cat=accessories">Accessories</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn g cart-btn" id="cartBtn" type="button" aria-label="Cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3  4h2l2.2 11h11l2-8H6.5"/></svg>
+      <span id="cartCount">0</span>
+    </button>
+      <button class="btn r nav-buy" id="navBuy" type="button">Buy now</button>
+    </div>
+  </nav>
+
+  <header class="shop-head">
+    <h1 class="bn">আপনার সোনামণির জন্য <em>সব কিছু</em> এক জায়গায়</h1>
+    <p class="bn">খেলনা, পোশাক ও অ্যাক্সেসরিজ থেকে পছন্দের জিনিসটি বেছে নিন।</p>
+  </header>
+
+  <main class="shop">
+    <div class="toolbar">
+      <div class="chips" id="chips" role="group" aria-label="Category">
+        <button class="chip" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" data-cat="toys" aria-pressed="false">Toys</button>
+        <button class="chip" data-cat="clothing" aria-pressed="false">Clothing</button>
+        <button class="chip" data-cat="accessories" aria-pressed="false">Accessories</button>
+      </div>
+      <div class="controls">
+        <label class="field"><span class="sr">Search products</span>
+          <input id="search" type="search" placeholder="Search products">
+        </label>
+        <label class="field"><span class="sr">Sort by</span>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="new">Newest</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p class="bn">কোনো পণ্য পাওয়া যায়নি।</p>
+      <button class="btn g" id="reset" type="button">Show all products</button>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="images/pandar baccha logo horizontal.png" alt="pandar Baccha logo">
+        <p class="bn">সুন্দর খেলনা, আরামদায়ক পোশাক ও আকর্ষণীয় অ্যাক্সেসরিজে সাজিয়ে তুলুন আপনার সোনামণির প্রতিটি দিন।</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="shop.html">Shop All</a></li>
+          <li><a href="shop.html?cat=toys">Toys</a></li>
+          <li><a href="shop.html?cat=clothing">Clothing</a></li>
+          <li><a href="shop.html?cat=accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:pandarbacchabd@gmail.com">pandarbacchabd@gmail.com</a></li>
+          <li><a href="tel:+8801686307545">+880 1686-307545</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 pandar Baccha. All rights reserved.</span>
+      <span><a href="privacy.html">Privacy Policy</a> &middot; <a href="terms.html">Terms</a></span>
+    </div>
+  </footer>
+</div>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="nav.js"></script>
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script src="shop.js"></script>
+</body>
+</html>

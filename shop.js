@@ -21,18 +21,20 @@ function render() {
   if (state.sort === "new") list.sort((a, b) => b.id - a.id);
 
   grid.innerHTML = list.map((p) => `
-    <article class="card">
+    <article class="card" data-href="product.html?id=${p.id}">
+      <a class="thumb-link" href="product.html?id=${p.id}" aria-label="${p.name}">
       <div class="thumb" style="--tint:${p.tint}">
-        ${p.badge ? `<span class="badge ${p.badge === "New" ? "new" : ""}">${p.badge}</span>` : ""}
-        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy">` : `<span aria-hidden="true">${p.emoji}</span>`}
+        ${p.stock === false ? `<span class="badge soldout">স্টক শেষ</span>` : p.badge ? `<span class="badge ${p.badge === "New" ? "new" : ""}">${p.badge}</span>` : ""}
+        ${(p.images && p.images[0]) || p.img ? `<img src="${(p.images && p.images[0]) || p.img}" alt="${p.name}" loading="lazy">` : `<span aria-hidden="true">${p.emoji}</span>`}
       </div>
+      </a>
       <div class="info">
         <p class="cat">${CAT_LABEL[p.cat]}</p>
-        <h3 class="name bn">${p.name}</h3>
+        <h3 class="name bn"><a href="product.html?id=${p.id}">${p.name}</a></h3>
         <div class="price">${bn(p.price)}${p.old ? `<s>${bn(p.old)}</s>` : ""}</div>
         <div class="actions">
-          <button class="btn g add" type="button" data-id="${p.id}">Add to cart</button>
-          <button class="btn r buy" type="button" data-id="${p.id}">Buy now</button>
+          <button class="btn g add" type="button" data-id="${p.id}" ${p.stock === false ? "disabled" : ""}>Add to cart</button>
+          <button class="btn r buy" type="button" data-id="${p.id}" ${p.stock === false ? "disabled" : ""}>Buy now</button>
         </div>
       </div>
     </article>`).join("");
@@ -90,7 +92,12 @@ $("#reset").addEventListener("click", () => {
 grid.addEventListener("click", (e) => {
   const add = e.target.closest(".add");
   const buy = e.target.closest(".buy");
-  if (!add && !buy) return;
+  if (!add && !buy) {
+    // card er faka jaygay click korle product page e jabe
+    const card = e.target.closest(".card");
+    if (card && !e.target.closest("a,button")) location.href = card.dataset.href;
+    return;
+  }
 
   cart.push(Number((add || buy).dataset.id));
   updateCart();
