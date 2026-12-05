@@ -21,6 +21,7 @@
 //   desc     bistarito bornona. Notun line (\n) dile alada paragraph hobe
 //   features ["...", "..."]  bullet list (✓ chinho shoho)
 //   specs    { "উপাদান": "কটন", "সাইজ": "২৫ সেমি" }  table
+//   best     true  dile home page er "বেস্ট সেলার" section e dekhabe (max 4 ta). Kono product e na dile section hide thake
 //   related  [5, 3, 2]  "আরও পছন্দ হতে পারে" e ei id er product gulo dekhabe (max 8).
 //            na dile: age same category er product, tarpor onno category (4 ta)
 // =====================================================================
@@ -51,6 +52,6 @@ const PRODUCTS = [
   { id: 9,  name: "ফ্রিল ফ্রক",              cat: "clothing",    price: 760,  emoji: "👗", tint: "#fde4d2", badge: "New" },
   { id: 10, name: "সানহ্যাট",                 cat: "accessories", price: 320,  emoji: "👒", tint: "#fbf5d7" },
   { id: 11, name: "মিনি ব্যাকপ্যাক",         cat: "accessories", price: 680,  emoji: "🎒", tint: "#eef6c8" },
-  { id: 12, name: "কার্টুন মোজা (৩ জোড়া)",   cat: "accessories", price: 280,  old: 350, emoji: "🧦", tint: "#fbe3d3", badge: "Sale" },
+  { id: 12, name: "কার্টুন মোজা (৩ জোড়া)",   cat: "accessories", price: 280,  old: 450, emoji: "🧦", tint: "#fbe3d3", badge: "Sale" },
   { id: 13, name: "Rainbow Ball", cat: "toys", price: 500, emoji: "⚽", tint: "#fbf5d7" }
 ];

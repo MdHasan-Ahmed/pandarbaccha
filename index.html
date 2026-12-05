@@ -8,6 +8,8 @@
 <link rel="icon" type="image/png" href="images/pandar fav.png">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhai+2:wght@400;500&family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shop.css">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 <div class="frame">
@@ -36,6 +38,141 @@
     </div>
     <div class="kids"><img src="images/Cheerful Toddlers with Toys and Teddy Bear.png" alt="Cheerful toddlers playing with toys and a teddy bear"></div>
   </section>
+
+  <!-- ===== SECTION 1: Shop by Category ===== -->
+  <section class="home-sec" id="categories" aria-labelledby="catTitle">
+    <div class="sec-head">
+      <h2 class="bn" id="catTitle">কী খুঁজছেন? <em>পছন্দের ক্যাটাগরি বেছে নিন</em></h2>
+    </div>
+    <div class="cat-grid">
+      <a class="cat-card" href="shop.html?cat=toys" style="--tint:#fbe3d3">
+        <span class="cat-art" aria-hidden="true">🧸</span>
+        <span class="cat-body">
+          <strong class="bn">খেলনা</strong>
+          <small class="bn" data-count-cat="toys"></small>
+        </span>
+        <span class="cat-go" aria-hidden="true">→</span>
+      </a>
+      <a class="cat-card" href="shop.html?cat=clothing" style="--tint:#eef6c8">
+        <span class="cat-art" aria-hidden="true">👗</span>
+        <span class="cat-body">
+          <strong class="bn">পোশাক</strong>
+          <small class="bn" data-count-cat="clothing"></small>
+        </span>
+        <span class="cat-go" aria-hidden="true">→</span>
+      </a>
+      <a class="cat-card" href="shop.html?cat=accessories" style="--tint:#fbf5d7">
+        <span class="cat-art" aria-hidden="true">🎒</span>
+        <span class="cat-body">
+          <strong class="bn">অ্যাক্সেসরিজ</strong>
+          <small class="bn" data-count-cat="accessories"></small>
+        </span>
+        <span class="cat-go" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+  <!-- ===== END SECTION 1 ===== -->
+
+  <!-- ===== SECTION 2: New Arrival ===== -->
+  <section class="home-sec" id="new-arrival" aria-labelledby="newTitle">
+    <div class="sec-head">
+      <h2 class="bn" id="newTitle">নতুন এসেছে <em>সদ্য যোগ হওয়া পণ্য</em></h2>
+    </div>
+    <div class="grid" id="newGrid" data-list="new" data-limit="4"></div>
+    <div class="sec-more"><a class="btn g" href="shop.html">সব পণ্য দেখুন</a></div>
+  </section>
+  <!-- ===== END SECTION 2 ===== -->
+
+  <!-- ===== SECTION 3: Best Seller (products.js e best: true dile dekhabe) ===== -->
+  <section class="home-sec" id="best-seller" aria-labelledby="bestTitle">
+    <div class="sec-head">
+      <h2 class="bn" id="bestTitle">সবার পছন্দের <em>বেস্ট সেলার</em></h2>
+    </div>
+    <div class="grid" id="bestGrid" data-list="best" data-limit="4"></div>
+  </section>
+  <!-- ===== END SECTION 3 ===== -->
+
+  <!-- ===== SECTION 4: Why Choose Us ===== -->
+  <section class="home-sec" id="why-us" aria-labelledby="whyTitle">
+    <div class="sec-head">
+      <h2 class="bn" id="whyTitle">কেন pandar Baccha থেকে কিনবেন? <em>নিশ্চিন্তে কেনাকাটা</em></h2>
+      <p class="bn">অর্ডার থেকে ডেলিভারি পর্যন্ত, সবকিছু যেন সহজ ও পরিষ্কার থাকে।</p>
+    </div>
+    <ul class="why-grid">
+      <li class="why-card">
+        <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+        <h3 class="bn">ক্যাশ অন ডেলিভারি</h3>
+        <p class="bn">পণ্য হাতে পেয়ে টাকা দিন। আগে থেকে টাকা দেওয়ার চিন্তা নেই।</p>
+      </li>
+      <li class="why-card">
+        <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span>
+        <h3 class="bn">সারা দেশে ডেলিভারি</h3>
+        <p class="bn">ঢাকায় ১–২ কর্মদিবস, ঢাকার বাইরে ৩–৫ কর্মদিবসে আপনার ঠিকানায়।</p>
+      </li>
+      <li class="why-card">
+        <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H6"/><path d="M9 1L6 4l3 3"/></svg></span>
+        <h3 class="bn">৭ দিনে রিটার্ন</h3>
+        <p class="bn">অব্যবহৃত ও অক্ষত পণ্য ৭ দিনের মধ্যে ফেরত বা বদল করা যায়।</p>
+      </li>
+      <li class="why-card">
+        <span class="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg></span>
+        <h3 class="bn">বিকাশ ও নগদে পেমেন্ট</h3>
+        <p class="bn">Send Money করে ট্রানজেকশন আইডি দিলেই অর্ডার কনফার্মের জন্য তৈরি।</p>
+      </li>
+    </ul>
+  </section>
+  <!-- ===== END SECTION 4 ===== -->
+
+  <!-- ===== SECTION 6: How to order ===== -->
+  <section class="home-sec" id="how-to-order" aria-labelledby="howTitle">
+    <div class="sec-head">
+      <h2 class="bn" id="howTitle">কীভাবে অর্ডার করবেন? <em>মাত্র তিনটি ধাপ</em></h2>
+    </div>
+    <ol class="steps">
+      <li class="step">
+        <span class="step-no bn" aria-hidden="true">১</span>
+        <h3 class="bn">পছন্দের পণ্য বেছে নিন</h3>
+        <p class="bn">Shop All পেজ থেকে পণ্য কার্টে যোগ করুন, বা সরাসরি Buy now চাপুন।</p>
+      </li>
+      <li class="step">
+        <span class="step-no bn" aria-hidden="true">২</span>
+        <h3 class="bn">তথ্য দিয়ে অর্ডার করুন</h3>
+        <p class="bn">নাম, ফোন নম্বর ও ঠিকানা দিন। ক্যাশ অন ডেলিভারি, বিকাশ বা নগদ বেছে নিন।</p>
+      </li>
+      <li class="step">
+        <span class="step-no bn" aria-hidden="true">৩</span>
+        <h3 class="bn">ফোনে কনফার্ম, তারপর ডেলিভারি</h3>
+        <p class="bn">আমরা ফোন করে অর্ডার কনফার্ম করব, এরপর দ্রুত আপনার ঠিকানায় পাঠিয়ে দেব।</p>
+      </li>
+    </ol>
+    <div class="sec-more"><a class="btn r" href="shop.html">কেনাকাটা শুরু করুন</a></div>
+  </section>
+  <!-- ===== END SECTION 6 ===== -->
+
+  <!-- ===== SECTION 5: Customer Review (reviews.js e review thakle dekhabe) ===== -->
+  <section class="home-sec" id="reviews" aria-labelledby="revTitle" hidden>
+    <div class="sec-head">
+      <h2 class="bn" id="revTitle">আমাদের গ্রাহকদের কথা <em>যাঁরা কিনেছেন, তাঁরা কী বলছেন</em></h2>
+      <p class="bn" id="revSummary"></p>
+    </div>
+    <ul class="rev-grid" id="revGrid"></ul>
+  </section>
+  <!-- ===== END SECTION 5 ===== -->
+
+  <!-- ===== SECTION 7: Closing call to action ===== -->
+  <section class="home-sec home-cta-wrap" id="cta" aria-labelledby="ctaTitle">
+    <div class="home-cta">
+      <div>
+        <h2 class="bn" id="ctaTitle">সোনামণির পছন্দের জিনিসটি এখনই খুঁজে নিন</h2>
+        <p class="bn">কিছু জানার থাকলে সরাসরি ফোন করুন, আমরা সাহায্য করব।</p>
+      </div>
+      <div class="home-cta-actions">
+        <a class="btn g" href="shop.html">Shop All</a>
+        <a class="btn w" href="tel:+8801686307545">Call us</a>
+      </div>
+    </div>
+  </section>
+  <!-- ===== END SECTION 7 ===== -->
 
   <footer class="site-footer" id="contact">
     <div class="footer-grid">
@@ -79,9 +216,12 @@
     </div>
   </footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="nav.js"></script>
 <script src="products.js"></script>
 <script src="cart.js"></script>
 <script src="script.js"></script>
+<script src="reviews.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

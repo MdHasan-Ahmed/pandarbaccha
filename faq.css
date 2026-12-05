@@ -62,7 +62,7 @@
 details.q{
   background:var(--card);
   border:0;
-  border-radius:16px;
+  border-radius:0;
   box-shadow:var(--soft);
   transition:box-shadow .15s;
 }
@@ -79,7 +79,7 @@ details.q summary{
   font-size:1.05rem;
 }
 details.q summary::-webkit-details-marker{display:none}
-details.q summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:16px}
+details.q summary:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:0}
 
 /* + / – icon */
 .pm{position:relative;flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--green)}
@@ -111,7 +111,7 @@ details.q .a{
   display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
   margin-top:48px;
   background:var(--cha);color:#fff;
-  border:0;border-radius:24px;
+  border:0;border-radius:0;
   padding:26px clamp(20px,4vw,36px);
   box-shadow:0 4px 14px rgba(99,70,58,.28);
 }
