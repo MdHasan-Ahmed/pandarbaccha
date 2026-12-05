@@ -59,6 +59,14 @@ const imagesOf = (p) => (p.images && p.images.length ? p.images : p.img ? [p.img
 const paragraphs = (t) => String(t).split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => `<p>${esc(x)}</p>`).join("");
 
 function relatedOf(p) {
+  // products.js e related: [5, 3, 2] dile shei product gulo-i (oi order e) dekhabe
+  if (Array.isArray(p.related)) {
+    const picked = p.related
+      .map((rid) => PRODUCTS.find((x) => x.id === rid))
+      .filter((x) => x && x.id !== p.id);
+    if (picked.length) return picked.slice(0, 8);
+  }
+  // related na thakle: age same category, tarpor onno category (max 4)
   const same = PRODUCTS.filter((x) => x.id !== p.id && x.cat === p.cat);
   const other = PRODUCTS.filter((x) => x.id !== p.id && x.cat !== p.cat);
   return [...same, ...other].slice(0, 4);

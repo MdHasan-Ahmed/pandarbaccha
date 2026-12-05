@@ -21,6 +21,8 @@
 //   desc     bistarito bornona. Notun line (\n) dile alada paragraph hobe
 //   features ["...", "..."]  bullet list (✓ chinho shoho)
 //   specs    { "উপাদান": "কটন", "সাইজ": "২৫ সেমি" }  table
+//   related  [5, 3, 2]  "আরও পছন্দ হতে পারে" e ei id er product gulo dekhabe (max 8).
+//            na dile: age same category er product, tarpor onno category (4 ta)
 // =====================================================================
 const PRODUCTS = [
   {
@@ -29,17 +31,10 @@ const PRODUCTS = [
     short: "নরম, আদুরে টেডি বেয়ার, সোনামণির ঘুমের সঙ্গী।",
     desc: "সোনামণির সবচেয়ে কাছের বন্ধু হয়ে উঠবে এই নরম টেডি বেয়ার।\nজড়িয়ে ধরে ঘুমাতে বা খেলতে, দুই কাজেই মানানসই।",
     features: ["ছোট হাতে ধরার মতো নরম আকার", "সহজে ধুয়ে পরিষ্কার রাখা যায়", "উপহার দেওয়ার জন্য দারুণ"],
-    specs: { "বয়স": "০–৫ বছর", "ধরন": "প্লাশ খেলনা" }
+    specs: { "বয়স": "০–৫ বছর", "ধরন": "প্লাশ খেলনা" },
+    related: [5, 3, 2, 13]
   },
-
-    {
-    id: 2,  name: "ওয়ুডেন ব্লক সেট",         cat: "toys",        price: 720,  emoji: "🧩", tint: "#eef6c8", badge: "New",
-    age: "০–৫ বছর",
-    short: "নরম, আদুরে টেডি বেয়ার, সোনামণির ঘুমের সঙ্গী।",
-    desc: "সোনামণির সবচেয়ে কাছের বন্ধু হয়ে উঠবে এই নরম টেডি বেয়ার।\nজড়িয়ে ধরে ঘুমাতে বা খেলতে, দুই কাজেই মানানসই।",
-    features: ["ছোট হাতে ধরার মতো নরম আকার", "সহজে ধুয়ে পরিষ্কার রাখা যায়", "উপহার দেওয়ার জন্য দারুণ"],
-    specs: { "বয়স": "০–৫ বছর", "ধরন": "প্লাশ খেলনা" }
-  },
+  { id: 2,  name: "ওয়ুডেন ব্লক সেট",         cat: "toys",        price: 720,  emoji: "🧩", tint: "#eef6c8", badge: "New" },
   { id: 3,  name: "রেইনবো স্ট্যাকিং রিং",    cat: "toys",        price: 450,  emoji: "🌈", tint: "#fbf5d7" },
   { id: 4,  name: "পুল-ব্যাক খেলনা গাড়ি",   cat: "toys",        price: 390,  emoji: "🚗", tint: "#fde4d2" },
   { id: 5,  name: "পান্ডা প্লাশ খেলনা",      cat: "toys",        price: 950,  emoji: "🐼", tint: "#f1ede6", badge: "New" },
