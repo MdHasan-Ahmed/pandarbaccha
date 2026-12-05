@@ -1,0 +1,5 @@
+Real photo ba description bodlale ei 3 ta kaj korbe:
+
+products.js e bodlao.
+node build-products.js chalao.
+Push kore Sharing Debugger e "Scrape Again" chapo.
