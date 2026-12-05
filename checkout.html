@@ -9,6 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Bhai+2:wght@400;500&family=Noto+Sans+Bengali:wght@100..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="checkout.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="frame">
@@ -116,7 +117,7 @@
           <div class="row"><span class="bn">ডেলিভারি চার্জ</span><b id="fee"></b></div>
           <div class="row grand"><span class="bn">মোট</span><b id="total"></b></div>
         </div>
-
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGgzIAKkj3IYodG0" data-size="compact"></div>
         <button class="btn g confirm" type="submit">Confirm order</button>
         <p class="small bn" id="formNote" role="status" aria-live="polite" hidden></p>
         <p class="small bn">অর্ডার করার পর আমরা ফোনে কনফার্ম করব।</p>
