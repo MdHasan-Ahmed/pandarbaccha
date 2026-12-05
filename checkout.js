@@ -46,7 +46,7 @@ function render() {
     const p = BY_ID[id], n = qty[id];
     return `
       <div class="item">
-        <div class="th" style="--tint:${p.tint}" aria-hidden="true">${p.emoji}</div>
+        <div class="th" style="--tint:${p.tint}" aria-hidden="true">${p.img ? `<img src="${p.img}" alt="">` : p.emoji}</div>
         <div>
           <p class="nm">${p.name}</p>
           <span class="unit">${money(p.price)}</span>
