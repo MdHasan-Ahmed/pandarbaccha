@@ -165,3 +165,24 @@ const PRODUCTS = [
   }
 
 ];
+
+// ---- Dummy photos: pore asol photo dile shudhu ei block bodlao ----
+// id: [prothom photo (shop card e dekhabe), baki photo (product page gallery)]
+const PRODUCT_IMAGES = {
+  1:  ["images/products/toys1.jpg", "images/products/toys2.jpg"],
+  2:  ["images/products/toys8.jpg"],
+  3:  ["images/products/toys4.jpg"],
+  4:  ["images/products/toys8.jpg"],
+  5:  ["images/products/toys2.jpg"],
+  6:  ["images/products/clothing1.jpg"],
+  7:  ["images/products/clothing2.jpg"],
+  8:  ["images/products/clothing1.jpg"],
+  9:  ["images/products/clothing.jpg", "images/products/clothing2.jpg"],
+  10: ["images/products/accessories.jpg"],
+  11: ["images/products/toys4.jpg"],
+  12: ["images/products/toys5.jpg"]
+};
+PRODUCTS.forEach((p) => {
+  const im = PRODUCT_IMAGES[p.id];
+  if (im && im.length) { p.images = im; p.img = im[0]; }
+});
