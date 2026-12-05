@@ -151,14 +151,20 @@ form.addEventListener("submit", async (e) => {
   const o = buildOrder();
   const btn = form.querySelector(".confirm");
 
-  if (ORDER_ENDPOINT) {
+    if (ORDER_ENDPOINT) {
+    const token = (form.elements["cf-turnstile-response"] || {}).value || "";
+    if (!token) {
+      formNote.textContent = "একটু অপেক্ষা করুন, যাচাই হচ্ছে। কয়েক সেকেন্ড পর আবার Confirm order চাপুন।";
+      formNote.hidden = false;
+      return;
+    }
     btn.disabled = true; btn.textContent = "Sending...";
     try {
       // text/plain rakhle browser preflight kore na, Apps Script e ey ta lagbe
       const r = await fetch(ORDER_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...o, text: orderText(o), website: form.elements.website.value })
+        body: JSON.stringify({ ...o, text: orderText(o), website: form.elements.website.value, token })
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.ok) {
@@ -171,6 +177,7 @@ form.addEventListener("submit", async (e) => {
       formNote.hidden = false;
     } finally {
       btn.disabled = false; btn.textContent = "Confirm order";
+      if (window.turnstile) window.turnstile.reset();
     }
     return;
   }

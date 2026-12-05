@@ -15,9 +15,15 @@ form.addEventListener("submit", async (e) => {
     name: String(d.get("name") || "").trim(),
     phone: String(d.get("phone") || "").trim(),
     message: String(d.get("message") || "").trim(),
-    website: String(d.get("website") || "")
+    website: String(d.get("website") || ""),
+    token: String(d.get("cf-turnstile-response") || "")
   };
 
+  if (!data.token) {
+    note.textContent = "একটু অপেক্ষা করুন, যাচাই হচ্ছে। কয়েক সেকেন্ড পর আবার Send চাপুন।";
+    note.hidden = false;
+    return;
+  }
   const btn = form.querySelector("button[type=submit]");
   btn.disabled = true;
   btn.textContent = "Sending...";
@@ -42,5 +48,6 @@ form.addEventListener("submit", async (e) => {
   } finally {
     btn.disabled = false;
     btn.textContent = "Send message";
+    if (window.turnstile) window.turnstile.reset();
   }
 });
