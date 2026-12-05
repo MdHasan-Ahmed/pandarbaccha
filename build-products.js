@@ -40,7 +40,7 @@ PRODUCTS.forEach((p) => {
   const dim = /\.jpe?g$/i.test(rel) ? jpegSize(rel) : null;
 
   const head = `
-<base href="${SITE_URL}">
+<base href="../">
 <title>${esc(name)} | ${SHOP_NAME}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:type" content="website">

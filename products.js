@@ -162,8 +162,32 @@ const PRODUCTS = [
     desc: "TODO পণ্যের বিবরণ।",
     features: ["TODO বিশেষত্ব ১", "TODO বিশেষত্ব ২", "TODO বিশেষত্ব ৩"],
     specs: { "জোড়া": "৩ জোড়া", "উপাদান": "TODO", "সাইজ": "TODO" }
-  }
+  },
 
+    {
+    id: 13, name: "Pinky Cute Teddy Bear – Little Girls' Best Friend", cat: "toys", price: 280, old: 450, emoji: "🧦", tint: "#fbe3d3", badge: "New",
+    age: "৩-৮ বছর",
+    short: "TODO এক লাইনের পরিচয়",
+    desc: "আপনার ছোট্ট রাজকন্যার জন্য নিয়ে আসুন এই adorable Pink Teddy Bear! 💕 নরম ও fluffy ফার দিয়ে তৈরি এই কিউট টেডি বেয়ারটি ৩–৮ বছর বয়সী শিশুদের জন্য দারুণ একটি উপহার। খেলাধুলা, ঘুমের সঙ্গী কিংবা আদরের বন্ধু—সবকিছুর জন্যই পারফেক্ট।",
+    features: ["সুন্দর পিঙ্ক কালার", "Soft & Cuddly", "শিশুদের জন্য কিউট গিফট"],
+    specs: { "পরিমান": "১", "উপাদান": "কটন", "সাইজ": "L" }
+  },
+  {
+    id: 14,
+    name: "রেইনবো টেডি",
+    cat: "toys",
+    price: 550,
+    old: 700,
+    emoji: "🧸",
+    tint: "#fbe3d3",
+    badge: "Sale",
+    img: "images/products/teddybearpink.jpg",
+    images: ["images/products/teddybearpink.jpg"],
+    age: "০–৫ বছর",
+    short: "নরম ও আদুরে টেডি",
+    desc: "সোনামণির প্রিয় সঙ্গী হবে এই নরম টেডি।",
+    features: ["নরম কাপড়","ধোয়া যায়","নিরাপদ"]
+  }
 ];
 
 // ---- Dummy photos: pore asol photo dile shudhu ei block bodlao ----
@@ -180,7 +204,8 @@ const PRODUCT_IMAGES = {
   9:  ["images/products/clothing.jpg", "images/products/clothing2.jpg"],
   10: ["images/products/accessories.jpg"],
   11: ["images/products/toys4.jpg"],
-  12: ["images/products/toys5.jpg"]
+  12: ["images/products/toys5.jpg"],
+  13: ["images/products/teddybearpink.jpg"]
 };
 PRODUCTS.forEach((p) => {
   const im = PRODUCT_IMAGES[p.id];

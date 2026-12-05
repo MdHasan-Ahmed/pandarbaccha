@@ -1,0 +1,17 @@
+# Shudhu ":" er pore likho. Na lagle khali rakho.
+# cat: toys / clothing / accessories (ekta likho)
+# badge: New ba Sale (na lagle khali)
+# features: ekta ekta kore "|" diye alada koro, jemon: নরম কাপড় | ধোয়া যায়
+# photos: images/products/ e rakha file naam, comma diye. Prothom ta shop card e dekhabe
+# best: yes dile home page er বেস্ট সেলার e dekhabe (max 4 ta)
+name: 
+cat: toys
+price: 
+old: 
+badge: 
+age: 
+short: 
+desc: 
+features: 
+photos: 
+best: no
