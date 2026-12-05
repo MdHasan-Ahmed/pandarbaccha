@@ -11,6 +11,21 @@ const PRODUCTS = vm.runInNewContext(code + "\n;PRODUCTS");
 
 const template = fs.readFileSync("product.html", "utf8");
 const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// JPEG-r width/height pore (WhatsApp ei tothyo pachhondo kore)
+function jpegSize(file) {
+  try {
+    const b = fs.readFileSync(file);
+    let i = 2;
+    while (i < b.length && b[i] === 0xFF) {
+      const m = b[i + 1];
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) {
+        return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+      }
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch (e) {}
+  return null;
+}
 // "TODO" lekha thakle seta preview-e jabe na
 const clean = (s) => (s && !/TODO/.test(s) ? String(s).replace(/\s+/g, " ").trim() : "");
 
@@ -22,16 +37,21 @@ PRODUCTS.forEach((p) => {
   const rel = p.img || (p.images && p.images[0]) || DEFAULT_IMG;
   const image = SITE_URL + rel.replace(/^\//, "");
   const url = SITE_URL + "p/" + p.id + ".html";
+  const dim = /\.jpe?g$/i.test(rel) ? jpegSize(rel) : null;
 
   const head = `
 <base href="${SITE_URL}">
 <title>${esc(name)} | ${SHOP_NAME}</title>
 <meta name="description" content="${esc(desc)}">
-<meta property="og:type" content="product">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="${SHOP_NAME}">
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${image}">
+<meta property="og:image:secure_url" content="${image}">${dim ? `
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="${dim.w}">
+<meta property="og:image:height" content="${dim.h}">` : ""}
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary_large_image">
 <script>window.PRODUCT_ID = ${p.id};</script>`;
