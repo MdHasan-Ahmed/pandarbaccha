@@ -1,6 +1,6 @@
 // ---- Settings (ekhane change koro) -------------------------------------
 const DELIVERY = { dhaka: 60, outside: 120 };       // FAQ er charge
-const ORDER_EMAIL = "pandarbaccha@gmail.com";       // order email ekhane jabe
+const ORDER_EMAIL = "pandarbacchabd@gmail.com";       // order email ekhane jabe
 // Google Apps Script "Web app" URL (.../exec) ekhane boshao. Khali rakhle email app khulbe.
 const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbw7BvgAaz07T3iUnHnLBDiU1p-6Br7CDfoy7Whtzd33_Kl_IwXg8izFLU39f6HJmeen/exec";
 // -------------------------------------------------------------------------
@@ -158,7 +158,7 @@ form.addEventListener("submit", async (e) => {
       const r = await fetch(ORDER_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ ...o, text: orderText(o) })
+        body: JSON.stringify({ ...o, text: orderText(o), website: form.elements.website.value })
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok || !data.ok) {

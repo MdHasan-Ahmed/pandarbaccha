@@ -195,3 +195,6 @@ nav.open .menu-btn span::after{transform:translateY(-7px) rotate(-45deg)}
 .drawer-checkout.disabled{opacity:.5;pointer-events:none}
 
 body.no-scroll{overflow:hidden}
+
+/* Honeypot: manush dekhe na, bot bhore dey */
+.hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
