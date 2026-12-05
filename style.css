@@ -75,7 +75,7 @@ h1 em{font-style:normal;color:var(--green)}
 
 /* Footer */
 .site-footer{position:relative;z-index:1;background:var(--cha);color:#fff;padding:56px var(--pad-x) 0;
-  border-radius:36px 36px 0 0}
+  border-radius:0}
 .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:36px}
 .footer-brand img{height:70px;width:auto;display:block;margin-bottom:12px;border-radius:12px;padding:6px 10px}
 .footer-brand p{margin:0;font-size:1rem;line-height:1.55;color:rgba(255,255,255,.85);max-width:28em}

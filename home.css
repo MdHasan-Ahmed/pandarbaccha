@@ -18,13 +18,15 @@
 .cat-card{
   display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;
   text-decoration:none;color:var(--ink);
-  background:var(--card);border-radius:0;box-shadow:var(--soft);padding:18px 22px 18px 18px;
+  background:var(--card);border-radius:16px;box-shadow:var(--soft);padding:18px 22px 18px 18px;
   transition:transform .2s ease,box-shadow .2s ease;
 }
 .cat-card:hover{transform:scale(1.03);box-shadow:var(--soft-hover)}
 .cat-card:active{transform:scale(.99);box-shadow:var(--soft-press)}
 .cat-card:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 .cat-art{width:84px;height:84px;border-radius:0;display:grid;place-items:center;font-size:2.8rem;background:var(--tint,#fbf5d7)}
+.cat-art{overflow:hidden;background:none;border-radius:10px}
+.cat-art img{width:100%;height:100%;object-fit:cover;display:block}
 .cat-body strong{display:block;font-size:1.3rem;line-height:1.3;color:var(--ink)}
 .cat-body small{display:block;margin-top:2px;font-weight:400;font-size:.95rem;color:var(--muted)}
 .cat-go{width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font:700 1.2rem/1 "Baloo 2";
@@ -36,7 +38,7 @@
 }
 @media (max-width:480px){
   .home-sec{padding-top:40px}
-  .cat-art{width:68px;height:68px;font-size:2.2rem;border-radius:0}
+  .cat-art{width:68px;height:68px;font-size:2.2rem;border-radius:8px}
   .cat-card{gap:14px;padding:14px 16px 14px 14px}
 }
 
