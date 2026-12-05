@@ -47,11 +47,11 @@ const PRODUCTS = [
     features: ["নরম কাপড়", "সহজে পরানো ও খোলা যায়", "প্রতিদিন পরার জন্য উপযোগী"],
     specs: { "বয়স": "৬ মাস – ২ বছর", "ধরন": "রোম্পার" }
   },
-  { id: 7,  name: "পান্ডা প্রিন্ট টি-শার্ট",  cat: "clothing",    price: 480,  old: 600, emoji: "👕", tint: "#eef6c8", badge: "Sale" },
+  { id: 7,  name: "পান্ডা প্রিন্ট টি-শার্ট",  cat: "clothing",    price: 480,  old: 600, emoji: "👕", tint: "#eef6c8", badge: "Sale",best: true },
   { id: 8,  name: "নরম উলের সোয়েটার",        cat: "clothing",    price: 890,  emoji: "🧥", tint: "#fbe3d3" },
   { id: 9,  name: "ফ্রিল ফ্রক",              cat: "clothing",    price: 760,  emoji: "👗", tint: "#fde4d2", badge: "New" },
-  { id: 10, name: "সানহ্যাট",                 cat: "accessories", price: 320,  emoji: "👒", tint: "#fbf5d7" },
-  { id: 11, name: "মিনি ব্যাকপ্যাক",         cat: "accessories", price: 680,  emoji: "🎒", tint: "#eef6c8" },
+  { id: 10, name: "সানহ্যাট",                 cat: "accessories", price: 320,  emoji: "👒", tint: "#fbf5d7" ,best: true},
+  { id: 11, name: "মিনি ব্যাকপ্যাক",         cat: "accessories", price: 680,  emoji: "🎒", tint: "#eef6c8",best: true },
   { id: 12, name: "কার্টুন মোজা (৩ জোড়া)",   cat: "accessories", price: 280,  old: 450, emoji: "🧦", tint: "#fbe3d3", badge: "Sale" },
-  { id: 13, name: "Rainbow Ball", cat: "toys", price: 500, emoji: "⚽", tint: "#fbf5d7" }
+  { id: 13, name: "Rainbow Ball", cat: "toys", price: 500, emoji: "⚽", tint: "#fbf5d7",best: true }
 ];
