@@ -37,6 +37,12 @@
 .help p{margin:0;font-weight:400;color:rgba(255,255,255,.88)}
 .help-actions{display:flex;flex-wrap:wrap;gap:14px}
 
+/* Buttons on the brown strip: brown-on-brown was invisible */
+.help .btn{font-size:1.15rem;padding:10px 32px;text-align:center}
+.help .btn.r{background:#db8056;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.help .btn.w{background:#fff;color:var(--cha);box-shadow:0 4px 14px rgba(0,0,0,.28)}
+.help .btn.r:hover,.help .btn.w:hover{box-shadow:0 8px 20px rgba(0,0,0,.38)}
+
 @media (max-width:560px){
   .help{flex-direction:column;align-items:flex-start}
 }
