@@ -119,3 +119,11 @@
   .opt{padding:12px 14px;gap:10px}
 }
 .cf-turnstile{margin:0 0 16px;display:flex;justify-content:center}
+
+/* bKash / Nagad: taka pathanor nirdesh + TrxID */
+.pay-info{margin-top:18px;background:#fff;border-radius:16px;box-shadow:var(--soft);padding:16px 18px}
+.pay-info[hidden]{display:none}
+.pay-info p{margin:0 0 14px;font-family:"Noto Sans Bengali",sans-serif;font-weight:400;font-size:1rem;line-height:1.7;color:var(--muted)}
+.pay-info b{font-weight:800;color:var(--ink)}
+.pay-info #payNum{color:var(--green-d);font-size:1.1rem;white-space:nowrap}
+.pay-info .field input{box-shadow:var(--soft-press);background:#fff8f1}

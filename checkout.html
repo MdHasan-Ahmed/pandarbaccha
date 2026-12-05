@@ -97,12 +97,19 @@
             <label class="opt">
               <input type="radio" name="pay" value="bkash">
               <span class="dot" aria-hidden="true"></span>
-              <span class="t"><strong class="bn">বিকাশ</strong><small class="bn">কনফার্মের সময় নম্বর জানিয়ে দেব</small></span>
+              <span class="t"><strong class="bn">বিকাশ</strong><small class="bn">আগে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন</small></span>
             </label>
             <label class="opt">
               <input type="radio" name="pay" value="nagad">
               <span class="dot" aria-hidden="true"></span>
-              <span class="t"><strong class="bn">নগদ</strong><small class="bn">কনফার্মের সময় নম্বর জানিয়ে দেব</small></span>
+              <span class="t"><strong class="bn">নগদ</strong><small class="bn">আগে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন</small></span>
+            </label>
+          </div>
+
+          <div class="pay-info" id="payInfo" hidden>
+            <p class="bn"><b id="payName"></b> অ্যাপ থেকে <b id="payNum"></b> নম্বরে <b id="payAmt"></b> Send Money করুন। এরপর নিচে ট্রানজেকশন আইডি (TrxID) লিখুন।</p>
+            <label class="field last"><span class="bn">ট্রানজেকশন আইডি (TrxID)</span>
+              <input name="trxid" type="text" autocomplete="off" maxlength="20" placeholder="যেমন 9AB3C4D5EF">
             </label>
           </div>
         </section>

@@ -1,6 +1,7 @@
 // ---- Settings (ekhane change koro) -------------------------------------
 const DELIVERY = { dhaka: 60, outside: 120 };       // FAQ er charge
 const ORDER_EMAIL = "pandarbacchabd@gmail.com";       // order email ekhane jabe
+const PAY_NUMBERS = { bkash: "01XXXXXXXXX", nagad: "01XXXXXXXXX" };  // bKash ar Nagad number
 // Google Apps Script "Web app" URL (.../exec) ekhane boshao. Khali rakhle email app khulbe.
 const ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbw7BvgAaz07T3iUnHnLBDiU1p-6Br7CDfoy7Whtzd33_Kl_IwXg8izFLU39f6HJmeen/exec";
 // -------------------------------------------------------------------------
@@ -65,6 +66,7 @@ function render() {
   $("#sub").textContent = money(sub);
   $("#fee").textContent = money(fee);
   $("#total").textContent = money(sub + fee);
+    updatePay();
 }
 
 // delivery fee label
@@ -82,6 +84,20 @@ itemsEl.addEventListener("click", (e) => {
 });
 form.elements.area.forEach((r) => r.addEventListener("change", render));
 
+// bKash / Nagad: number ar taka dekhano, TrxID lagbe
+const PAY_NAME = { bkash: "বিকাশ", nagad: "নগদ" };
+function updatePay() {
+  const p = form.elements.pay.value;
+  const on = p === "bkash" || p === "nagad";
+  $("#payInfo").hidden = !on;
+  form.elements.trxid.required = on;
+  if (!on) return;
+  $("#payName").textContent = PAY_NAME[p];
+  $("#payNum").textContent = PAY_NUMBERS[p];
+  $("#payAmt").textContent = money(subtotal() + DELIVERY[area()]);
+}
+form.elements.pay.forEach((r) => r.addEventListener("change", updatePay));
+
 // ---- Order pathano -----------------------------------------------------
 const PAY_LABEL = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" };
 const AREA_LABEL = { dhaka: "ঢাকার ভিতরে", outside: "ঢাকার বাইরে" };
@@ -97,6 +113,7 @@ function buildOrder() {
     note: f.note.value.trim(),
     area: area(),
     pay: f.pay.value,
+        trxid: f.pay.value === "cod" ? "" : f.trxid.value.trim(),
     items: Object.entries(qty).map(([id, n]) => ({ name: BY_ID[id].name, qty: n, price: BY_ID[id].price })),
     subtotal: sub, fee, total: sub + fee
   };
@@ -111,6 +128,7 @@ function orderText(o) {
     `Address: ${o.address}`,
     `Area: ${AREA_LABEL[o.area]}`,
     `Payment: ${PAY_LABEL[o.pay]}`,
+        o.trxid ? `TrxID: ${o.trxid}` : null,
     o.note ? `Note: ${o.note}` : null,
     ``,
     ...o.items.map((i) => `${i.name} x ${i.qty} = ${money(i.price * i.qty)}`),
@@ -147,6 +165,12 @@ form.addEventListener("submit", async (e) => {
   e.preventDefault();
   formNote.hidden = true;
   if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (form.elements.pay.value !== "cod" && !/^[A-Za-z0-9]{6,20}$/.test(form.elements.trxid.value.trim())) {
+    formNote.textContent = "সঠিক ট্রানজেকশন আইডি (TrxID) দিন। এতে শুধু অক্ষর ও সংখ্যা থাকবে।";
+    formNote.hidden = false;
+    form.elements.trxid.focus();
+    return;
+  }
 
   const o = buildOrder();
   const btn = form.querySelector(".confirm");
