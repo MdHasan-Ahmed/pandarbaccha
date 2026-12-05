@@ -15,7 +15,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const root = $("#pd");
-const id = Number(new URLSearchParams(location.search).get("id"));
+const id = Number(window.PRODUCT_ID || new URLSearchParams(location.search).get("id"));
 const idx = PRODUCTS.findIndex((p) => p.id === id);
 
 // ---- Cart (cart.js er sathe same sessionStorage "cart") ---------------
@@ -74,7 +74,7 @@ function relatedOf(p) {
 
 function cardHTML(p) {
   const im = imagesOf(p)[0];
-  const href = `product.html?id=${p.id}`;
+  const href = `p/${p.id}.html`;
   return `
     <article class="card" data-href="${href}">
       <a class="thumb-link" href="${href}" aria-label="${esc(p.name)}">
@@ -172,8 +172,8 @@ function render() {
       <h2 id="moreTitle">আরও পছন্দ হতে পারে</h2>
       <div class="grid" id="moreGrid">${relatedOf(p).map(cardHTML).join("")}</div>
       <div class="pager">
-        <a class="prev" href="product.html?id=${prev.id}"><small>← আগের পণ্য</small><b>${esc(prev.name)}</b></a>
-        <a class="next" href="product.html?id=${next.id}"><small>পরের পণ্য →</small><b>${esc(next.name)}</b></a>
+        <a class="prev" href="p/${prev.id}.html"><small>← আগের পণ্য</small><b>${esc(prev.name)}</b></a>
+        <a class="next" href="p/${next.id}.html"><small>পরের পণ্য →</small><b>${esc(next.name)}</b></a>
       </div>
     </section>`;
 

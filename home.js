@@ -44,7 +44,7 @@
   // ---- Product card (shop page er card er moto) ----------------------
   function cardHTML(p) {
     const im = (p.images && p.images[0]) || p.img;
-    const href = `product.html?id=${p.id}`;
+    const href = `p/${p.id}.html`;
     const out = p.stock === false;
     return `
       <article class="card" data-href="${href}">
@@ -121,7 +121,7 @@
           <div class="rev-who">
             <strong class="bn">${esc(r.name)}</strong>
             ${r.place || r.date ? `<small class="bn">${[r.place, r.date].filter(Boolean).map(esc).join(" · ")}</small>` : ""}
-            ${prod ? `<a class="rev-prod bn" href="product.html?id=${prod.id}">পণ্য: ${esc(prod.name)}</a>` : ""}
+            ${prod ? `<a class="rev-prod bn" href="p/${prod.id}.html">পণ্য: ${esc(prod.name)}</a>` : ""}
           </div>
         </li>`;
     }).join("");

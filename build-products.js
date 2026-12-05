@@ -4,21 +4,22 @@ const vm = require("vm");
 
 const SITE_URL = "https://mdhasan-ahmed.github.io/pandarbaccha/";
 const DEFAULT_IMG = "images/share-default.jpg";
-const SHOP_NAME = "Panda Baccha";
+const SHOP_NAME = "pandar Baccha";
 
-// products.js theke PRODUCTS (PRODUCT_IMAGES block shoho) pori
 const code = fs.readFileSync("products.js", "utf8");
 const PRODUCTS = vm.runInNewContext(code + "\n;PRODUCTS");
 
 const template = fs.readFileSync("product.html", "utf8");
 const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// "TODO" lekha thakle seta preview-e jabe na
+const clean = (s) => (s && !/TODO/.test(s) ? String(s).replace(/\s+/g, " ").trim() : "");
 
 fs.mkdirSync("p", { recursive: true });
 
 PRODUCTS.forEach((p) => {
-  const name = p.name || p.title || "Product";
-  const desc = p.desc || p.description || `${name} - ${SHOP_NAME}`;
-  const rel = p.img || (p.images && p.images[0]) || DEFAULT_IMG; // photo na thakle default
+  const name = p.name || "Product";
+  const desc = clean(p.short) || clean(p.desc).slice(0, 150) || `${name} - ${SHOP_NAME}`;
+  const rel = p.img || (p.images && p.images[0]) || DEFAULT_IMG;
   const image = SITE_URL + rel.replace(/^\//, "");
   const url = SITE_URL + "p/" + p.id + ".html";
 
@@ -35,11 +36,11 @@ PRODUCTS.forEach((p) => {
 <meta name="twitter:card" content="summary_large_image">
 <script>window.PRODUCT_ID = ${p.id};</script>`;
 
-  let html = template
+  const html = template
     .replace(/<title>[\s\S]*?<\/title>/i, "")
     .replace(/<meta[^>]+(property="og:|name="description")[^>]*>/gi, "")
-    .replace(/<head([^>]*)>/i, `<head$1>${head}`);
+    .replace(/<meta charset="utf-8">/i, (m) => m + head);   // charset er pore boshbe
 
   fs.writeFileSync(`p/${p.id}.html`, html);
-  console.log("p/" + p.id + ".html  ->  " + rel);
+  console.log("p/" + p.id + ".html  ->  " + rel + "  |  " + desc.slice(0, 40));
 });
